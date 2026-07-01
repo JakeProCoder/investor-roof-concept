@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[BRAND] Roofing · priced flat, by the square</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edeff1; --surface:#fbfcfd; --slate:#2c3a47; --slate-2:#232f3a; --ink:#1a2230;
+  --copper:#a9763f; --copper-deep:#8a5d2f; --copper-glow:#d99a5c;
+  --line:rgba(26,34,48,.10); --line-d:rgba(255,255,255,.14);
+  --muted:#5a656f; --muted-d:#9fabb5;
+  --sans:'Inter',system-ui,sans-serif; --slab:'Zilla Slab',Georgia,serif;
+  --s1:.5rem; --s2:1rem; --s3:1.5rem; --s4:2rem; --s5:3rem; --s6:4.5rem;
+  --dur:220ms; --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+.slab{font-family:var(--slab)}
+.em{color:var(--copper)}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding-left:var(--s3);padding-right:var(--s3)}
+h1,h2,h3{font-family:var(--slab);font-weight:700;letter-spacing:-.03em;line-height:1.03;text-wrap:balance}
+h1{font-size:clamp(2.4rem,9vw,4.4rem)}
+h2{font-size:clamp(1.7rem,6vw,2.6rem)}
+h3{font-size:1.15rem;letter-spacing:-.02em}
+p{max-width:70ch;text-wrap:pretty}
+section{padding:var(--s6) 0}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--slab);font-weight:600;font-size:1.02rem;letter-spacing:.01em;background:var(--copper-deep);color:#fff;border:none;text-decoration:none;padding:.95rem 1.5rem;cursor:pointer;transition:background var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.call,.navcall{text-decoration:none}
+.btn:hover{background:var(--copper)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--copper-glow);outline-offset:2px}
+.call{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:.9rem 1.4rem;transition:background var(--dur) var(--ease)}
+.call:hover{background:rgba(26,34,48,.05)}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:.85rem;padding-bottom:.85rem}
+nav .mark{font-family:var(--slab);font-weight:700;font-size:1.2rem;letter-spacing:-.01em;color:var(--ink)}
+nav.solid{background:var(--slate);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+nav.solid .mark{color:#fff}
+nav.solid .navcall{color:#fff;border-color:var(--line-d)}
+.navcall{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:.5rem 1rem}
+
+/* hero */
+.hero{padding-top:calc(var(--s6) + 3rem)}
+.hero .wrap{display:grid;gap:var(--s4)}
+.hero p{font-size:1.1rem;color:var(--muted);margin-top:var(--s2)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:var(--s3);align-items:center}
+.hero-img{position:relative;height:46vh;min-height:280px;background:var(--slate);overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero-tag{position:absolute;left:0;bottom:0;background:var(--slate-2);color:#dfe5ea;font-size:.74rem;letter-spacing:.04em;padding:.4rem .7rem}
+
+/* trust ledger */
+.ledger{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:var(--s4) 0}
+.ledger .wrap{display:grid;grid-template-columns:1fr;gap:var(--s3)}
+.ledger .item{display:flex;flex-direction:column;gap:.15rem}
+.ledger .k{font-family:var(--slab);font-weight:700;font-size:1.35rem;color:var(--ink)}
+.ledger .v{font-size:.9rem;color:var(--muted)}
+
+/* dark band */
+.dark{background:var(--slate-2);color:#eef1f4}
+.dark h2{color:#fff}
+.dark p{color:var(--muted-d)}
+
+/* viewer */
+.preview-grid{display:grid;gap:var(--s3);margin-top:var(--s4)}
+.preview-controls{align-self:start}
+.stage{position:relative;width:100%;aspect-ratio:16/9;background:var(--slate);overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 260ms var(--ease)}
+.stage img.on{opacity:1}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin-top:var(--s2)}
+.swatch{height:44px;border:2px solid transparent;cursor:pointer;padding:0}
+.swatch[aria-pressed="true"]{border-color:#fff}
+.cname{font-size:.85rem;color:var(--muted-d);margin-top:.5rem}
+.cname .todo{opacity:.55}
+.metal{margin-top:var(--s2);width:100%;font-family:var(--sans);font-weight:600;font-size:.9rem;background:transparent;color:#cdd5db;border:1px solid var(--line-d);padding:.7rem;cursor:pointer;transition:color var(--dur),border-color var(--dur)}
+.metal[aria-pressed="true"]{color:var(--copper-glow);border-color:rgba(217,154,92,.55)}
+.tiers{display:flex;gap:.4rem;margin-top:var(--s3);background:rgba(0,0,0,.22);padding:.28rem}
+.tier{flex:1;font-family:var(--sans);font-weight:600;font-size:.9rem;background:transparent;color:#9aa4ad;border:none;min-height:44px;padding:.7rem 0;cursor:pointer;transition:background var(--dur),color var(--dur)}
+.tier[aria-pressed="true"]{background:var(--copper);color:#fff}
+.meter{margin-top:var(--s3);height:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.meter i{display:block;height:100%;width:100%;background:var(--copper-glow);transform:scaleX(.6);transform-origin:left;transition:transform 320ms var(--ease)}
+.spec{font-family:var(--slab);font-size:1rem;color:#eef1f4;margin-top:.8rem}
+
+/* how the number works */
+.how p{font-size:1.15rem;color:var(--muted);margin-top:var(--s2)}
+
+/* tiers section */
+.choice{display:grid;grid-template-columns:1fr;gap:var(--s2);margin-top:var(--s4)}
+.choice .card{background:var(--surface);border:1px solid var(--line);padding:var(--s3)}
+.choice .card h3{margin-bottom:.4rem;color:var(--ink)}
+.choice .card p{font-size:.98rem;color:var(--muted)}
+.choice .yr{display:inline-block;font-family:var(--slab);font-weight:700;background:var(--copper-deep);color:#fff;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;padding:.28rem .6rem;margin-bottom:.8rem}
+
+/* why us */
+.why ul{list-style:none;margin-top:var(--s4);display:grid;gap:var(--s2)}
+.why li{display:flex;gap:.85rem;align-items:flex-start;font-size:1.05rem;color:var(--muted-d);border-top:1px solid var(--line-d);padding-top:var(--s2)}
+.why li::before{content:"";flex:0 0 auto;width:9px;height:9px;background:var(--copper-glow);margin-top:.55rem}
+.why li b{color:#fff;font-weight:600}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:1fr;gap:var(--s3);margin-top:var(--s4)}
+.step{border-top:3px solid var(--copper);padding-top:var(--s2)}
+.step .num{font-family:var(--slab);font-weight:700;font-size:2.4rem;color:var(--copper-deep);line-height:1}
+.step h3{margin:.4rem 0 .2rem}
+.step p{color:var(--muted);font-size:.98rem}
+
+/* lead form */
+.lead form{margin-top:var(--s4);max-width:560px}
+.field{margin-bottom:var(--s2)}
+.field label{display:block;font-size:.85rem;font-weight:600;color:#dfe5ea;margin-bottom:.35rem}
+.input{width:100%;font-family:var(--sans);font-size:1rem;padding:.85rem;background:var(--slate);color:#fff;border:1px solid var(--line-d)}
+.input::placeholder{color:#8a95a0}
+.props .prow{display:flex;gap:.5rem;margin-bottom:.5rem}
+.props .prow .input{flex:1}
+.props .prow .rm{background:transparent;border:1px solid var(--line-d);color:#cdd5db;padding:0 .8rem;cursor:pointer;font-size:1.1rem}
+.addprop{background:transparent;border:1px dashed var(--line-d);color:var(--copper-glow);font-weight:600;font-size:.9rem;padding:.6rem 1rem;cursor:pointer;margin-top:.2rem}
+.lead-cta{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:var(--s3)}
+.lead-cta .call{color:#fff;border-color:var(--line-d)}
+.lead-cta .call:hover{background:rgba(255,255,255,.06)}
+.success{background:var(--slate);border:1px solid var(--copper);padding:var(--s3);margin-top:var(--s4);display:none}
+.success.show{display:block}
+.success h3{color:var(--copper-glow)}
+.success p{color:var(--muted-d);margin-top:.5rem}
+.lead-aside{background:var(--slate);padding:var(--s3);align-self:start;margin-top:var(--s4)}
+.lead-aside h3{color:#fff;margin-bottom:var(--s2)}
+.lead-aside ul{list-style:none;display:grid;gap:.85rem}
+.lead-aside li{color:var(--muted-d);font-size:1rem;padding-left:1.15rem;position:relative}
+.lead-aside li::before{content:"";position:absolute;left:0;top:.55rem;width:8px;height:8px;background:var(--copper-glow)}
+.aside-call{margin-top:var(--s3);border-top:1px solid var(--line-d);padding-top:var(--s3)}
+.aside-call span{display:block;color:var(--muted-d);font-size:.85rem;margin-bottom:.6rem}
+.aside-call .call{color:#fff;border-color:var(--line-d);width:100%;justify-content:center}
+.aside-call .call:hover{background:rgba(255,255,255,.06)}
+
+/* footer */
+footer{background:var(--ink);color:#aeb8c0;padding:var(--s4) 0;font-size:.85rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;align-items:center}
+footer .mark{font-family:var(--slab);font-weight:700;color:#fff;font-size:1.05rem}
+
+@media (min-width:720px){
+  .hero .wrap{grid-template-columns:1.05fr 1fr;align-items:center}
+  .hero-img{height:64vh}
+  .ledger .wrap{grid-template-columns:repeat(4,1fr)}
+  .choice{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:840px){
+  .preview-grid{grid-template-columns:1fr 1.25fr;grid-template-areas:"head stage" "controls stage";column-gap:var(--s5);row-gap:var(--s3);align-items:start}
+  .preview-head{grid-area:head}
+  .preview-controls{grid-area:controls}
+  .stage{grid-area:stage;aspect-ratio:auto;height:100%;min-height:400px}
+  .lead-grid{display:grid;grid-template-columns:1.3fr 1fr;column-gap:var(--s5);align-items:start}
+  .lead-aside{margin-top:0}
+  .lead form{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<nav id="nav" aria-label="Primary">
+  <div class="wrap">
+    <span class="mark">[BRAND]<span class="em">.</span></span>
+    <a class="navcall" href="tel:+10000000000">Call [phone]</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Priced <span class="em">flat</span>, by the square.</h1>
+      <p>We own rentals too and run the same math you do. Send one address or your whole book, get one all-in number, and the crew puts the roof on.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#lead">Send the address</a>
+        <a class="call" href="tel:+10000000000">Or call [phone]</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="public/house/charcoal.jpg" alt="Single-story rental home with a new charcoal shingle roof">
+      <span class="hero-tag">placeholder photo · real roof and crew shot goes here</span>
+    </div>
+  </div>
+</header>
+
+<div class="ledger">
+  <div class="wrap">
+    <div class="item"><span class="k">Vetted crews</span><span class="v">run every job</span></div>
+    <div class="item"><span class="k">[N] roofs</span><span class="v">put on a year</span></div>
+    <div class="item"><span class="k">Backed</span><span class="v">manufacturer warranty</span></div>
+    <div class="item"><span class="k">[Metro]</span><span class="v">and nearby counties</span></div>
+  </div>
+</div>
+
+<section class="dark" id="preview">
+  <div class="wrap">
+    <div class="preview-grid">
+      <div class="preview-head">
+        <h2>See the roof before the crew shows.</h2>
+        <p>Stocked colors, on a real roof. Pick one, then choose how long it needs to last.</p>
+      </div>
+
+      <div class="stage" aria-live="polite">
+        <img id="layerA" class="on" src="public/house/charcoal.jpg" alt="Rental home shown with the selected shingle color">
+        <img id="layerB" src="public/house/charcoal.jpg" alt="" aria-hidden="true">
+      </div>
+
+      <div class="preview-controls">
+        <div class="swatches" role="group" aria-label="Shingle color">
+          <button class="swatch" data-color="charcoal" aria-pressed="true" style="background:#383b40" aria-label="Charcoal"></button>
+          <button class="swatch" data-color="pewter" aria-pressed="false" style="background:#8b9096" aria-label="Pewter"></button>
+          <button class="swatch" data-color="weathered" aria-pressed="false" style="background:#726a5c" aria-label="Weathered"></button>
+          <button class="swatch" data-color="barkwood" aria-pressed="false" style="background:#6d5640" aria-label="Barkwood"></button>
+          <button class="swatch" data-color="hunter" aria-pressed="false" style="background:#2e4331" aria-label="Hunter"></button>
+        </div>
+        <div class="cname"><span id="cname">Charcoal</span> <span class="todo">· GAF line TODO</span></div>
+
+        <button class="metal" id="metal" aria-pressed="false">Add metal accents</button>
+
+        <div class="tiers" role="group" aria-label="Shingle tier">
+          <button class="tier" data-tier="30" aria-pressed="true">30 year</button>
+          <button class="tier" data-tier="50" aria-pressed="false">50 year</button>
+        </div>
+        <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+        <p class="spec" id="spec">30-year architectural. The workhorse for rentals and flips.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2>One flat rate, <span class="em">all in</span>.</h2>
+    <p>We price by the square. One square is one hundred square feet of roof. You get one flat number for the whole job, materials and labor together. What we quote is what you pay, even after the crew is on the roof. Send the address and we handle the measuring.</p>
+  </div>
+</section>
+
+<section class="dark" id="tiers">
+  <div class="wrap">
+    <h2>How long it needs to last.</h2>
+    <p>Most owners make exactly one choice here. Match the roof to the hold.</p>
+    <div class="choice">
+      <div class="card">
+        <span class="yr">30 year</span>
+        <h3>Architectural, the workhorse</h3>
+        <p>Right for flips and rentals you plan to turn or sell. Solid roof, lower spend, backed and documented.</p>
+      </div>
+      <div class="card">
+        <span class="yr">50 year</span>
+        <h3>Architectural, the long hold</h3>
+        <p>For the doors you plan to keep. More roof and a longer manufacturer backing on the properties you hold for years.</p>
+      </div>
+    </div>
+    <p style="margin-top:var(--s2);font-size:.85rem;opacity:.7">GAF shingle line and color names: TODO, real assets pending.</p>
+  </div>
+</section>
+
+<section class="dark why" style="background:var(--slate)">
+  <div class="wrap">
+    <h2>Why owners hand us the address.</h2>
+    <ul>
+      <li><span><b>We own doors too.</b> Same math, same pressure on cost and turn time.</span></li>
+      <li><span><b>We run volume.</b> Crews stay sharp and the schedule is real, not a someday.</span></li>
+      <li><span><b>Backed and documented.</b> Every roof carries a manufacturer warranty and a paper trail.</span></li>
+      <li><span><b>One point of contact.</b> From the address to done, you talk to one team.</span></li>
+    </ul>
+    <p style="margin-top:var(--s3);font-size:.85rem;opacity:.7">TODO: real references and true roof-count.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Three steps, that's it.</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Send the address</h3><p>One property or a whole portfolio. That is all we need to start.</p></div>
+      <div class="step"><div class="num">2</div><h3>We price it flat</h3><p>We measure and send one all-in number by the square, fast.</p></div>
+      <div class="step"><div class="num">3</div><h3>We put it on</h3><p>A vetted crew schedules and does the roof. Backed and documented.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark lead" id="lead" style="background:var(--slate-2)">
+  <div class="wrap">
+    <div class="lead-grid">
+      <div class="lead-main">
+        <h2>Send the address.</h2>
+        <p>One or many. We pull the measurements and send your flat number. Reply from your phone when it lands.</p>
+
+        <form id="leadform" novalidate>
+          <div class="field">
+            <label>Property address <span style="opacity:.6;font-weight:400">(add as many as you own)</span></label>
+            <div class="props" id="props">
+              <div class="prow"><input class="input" type="text" name="address" placeholder="123 Rental St, City" autocomplete="street-address"></div>
+            </div>
+            <button type="button" class="addprop" id="addprop">+ Add another property</button>
+          </div>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input class="input" id="name" type="text" name="name" placeholder="Full name" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="contact">Phone or email</label>
+            <input class="input" id="contact" type="text" name="contact" placeholder="So we can send the number" autocomplete="tel">
+          </div>
+          <div class="lead-cta">
+            <button class="btn" type="submit">Send the address</button>
+          </div>
+        </form>
+
+        <div class="success" id="success" role="status">
+          <h3>Got it.</h3>
+          <p>We're pulling the measurements now and we'll send your flat number shortly. Watch your phone. Concept placeholder, no lead was actually created.</p>
+        </div>
+      </div>
+
+      <aside class="lead-aside">
+        <h3>What you get</h3>
+        <ul>
+          <li>One flat number by the square, all in.</li>
+          <li>Send one address or a whole book.</li>
+          <li>No password. We reply to your phone.</li>
+          <li>A vetted crew, backed and documented.</li>
+        </ul>
+        <div class="aside-call">
+          <span>Rather talk it through?</span>
+          <a class="call" href="tel:+10000000000">Call [phone]</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mark">[BRAND]<span class="em">.</span></span>
+    <span>Serving [Metro] and surrounding counties · placeholder concept · TODO: entity name</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* nav solid on scroll */
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('solid', window.scrollY > 40); }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* roof preview cross-fade: two-layer, guarded (null onload, cached-src check) */
+  var layers = [document.getElementById('layerA'), document.getElementById('layerB')];
+  var top = 0;
+  var color = 'charcoal', metal = false;
+  function srcFor(){ return 'public/house/' + color + (metal ? '-metal' : '') + '.jpg'; }
+  function show(){
+    var src = srcFor();
+    var cur = layers[top], next = layers[1 - top];
+    if (cur.getAttribute('src') === src) return;              // already visible, no-op
+    var swap = function(){
+      next.classList.add('on'); cur.classList.remove('on'); top = 1 - top;
+    };
+    if (next.getAttribute('src') === src && next.complete){    // cached + loaded, skip reload
+      swap(); return;
+    }
+    next.onload = function(){ next.onload = null; swap(); };    // null after it fires
+    if (reduce) next.style.transition = 'none';
+    next.setAttribute('src', src);
+  }
+
+  var names = {charcoal:'Charcoal',pewter:'Pewter',weathered:'Weathered',barkwood:'Barkwood',hunter:'Hunter'};
+  document.querySelectorAll('.swatch').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.swatch').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      color = b.getAttribute('data-color');
+      document.getElementById('cname').textContent = names[color];
+      show();
+    });
+  });
+
+  var metalBtn = document.getElementById('metal');
+  metalBtn.addEventListener('click', function(){
+    metal = !metal;
+    metalBtn.setAttribute('aria-pressed', metal ? 'true' : 'false');
+    metalBtn.textContent = metal ? 'Remove metal accents' : 'Add metal accents';
+    show();
+  });
+
+  var meter = document.getElementById('meter'), spec = document.getElementById('spec');
+  document.querySelectorAll('.tier').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.tier').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      var t = b.getAttribute('data-tier');
+      meter.style.transform = t === '50' ? 'scaleX(1)' : 'scaleX(.6)';
+      spec.textContent = t === '50'
+        ? '50-year architectural. For the doors you plan to hold.'
+        : '30-year architectural. The workhorse for rentals and flips.';
+    });
+  });
+
+  /* multi-property + assumptive success */
+  var props = document.getElementById('props');
+  document.getElementById('addprop').addEventListener('click', function(){
+    var row = document.createElement('div');
+    row.className = 'prow';
+    row.innerHTML = '<input class="input" type="text" name="address" placeholder="Another property address" autocomplete="street-address">' +
+      '<button type="button" class="rm" aria-label="Remove property">&times;</button>';
+    row.querySelector('.rm').addEventListener('click', function(){ row.remove(); });
+    props.appendChild(row);
+    row.querySelector('input').focus();
+  });
+
+  document.getElementById('leadform').addEventListener('submit', function(e){
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('success').classList.add('show');
+    document.getElementById('success').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
